@@ -257,22 +257,47 @@
         </div>
       </div>
 
-      <!-- HUD Mode VS (2 Orang) -->
-      <div id="hudVsInfo" class="hidden flex items-center gap-2 flex-wrap">
-        <div class="bg-amber-50 border-2 border-amber-300 rounded-xl px-2.5 py-1 flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <div class="leading-tight">
-            <div id="hudP1Name" class="text-[10px] font-extrabold text-amber-900 max-w-[85px] truncate">Tim A</div>
-            <div class="font-display font-bold text-sm text-amber-950"><span id="hudP1Score">0</span> <span class="text-[10px] font-bold text-amber-700">(<span id="hudP1Animals">0</span>🐾)</span></div>
+      <!-- Form Nama & Kelas -->
+      <div class="space-y-3.5 text-left mb-5">
+        <div id="soloNameWrap">
+          <label for="playerName" class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">NAMA PEMAIN</label>
+          <input id="playerName" type="text" maxlength="24" placeholder="Ketik nama lengkap kamu..."
+            class="w-full px-4 py-2.5 rounded-xl border border-[#d6e4d8] bg-white focus:border-[#1b5e43] focus:ring-2 focus:ring-[#1b5e43]/15 focus:outline-none text-[#163a2a] font-bold text-sm transition" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">PILIH KELAS</label>
+          <div class="grid grid-cols-3 gap-2.5" id="classSelector">
+            <button type="button" data-class="VI-A" class="class-btn class-btn-active py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-A</button>
+            <button type="button" data-class="VI-B" class="class-btn class-btn-idle py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-B</button>
+            <button type="button" data-class="VI-C" class="class-btn class-btn-idle py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-C</button>
           </div>
         </div>
-        <span class="font-display font-bold text-xs text-slate-500">VS</span>
-        <div class="bg-sky-50 border-2 border-sky-300 rounded-xl px-2.5 py-1 flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
-          <div class="leading-tight">
-            <div id="hudP2Name" class="text-[10px] font-extrabold text-sky-900 max-w-[85px] truncate">Tim B</div>
-            <div class="font-display font-bold text-sm text-sky-950"><span id="hudP2Score">0</span> <span class="text-[10px] font-bold text-sky-700">(<span id="hudP2Animals">0</span>🐾)</span></div>
-          </div>
+      </div>
+
+      <p id="startError" class="hidden mb-3 text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="btnStart" type="button" class="btn-primary py-3 rounded-2xl font-display font-bold text-base cursor-pointer">
+          Mulai Bermain →
+        </button>
+        <button id="btnOpenRankStart" type="button" class="btn-amber py-3 rounded-2xl font-display font-bold text-base cursor-pointer">
+          🏆 Papan Peringkat
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== GAME SCREEN ==================== -->
+  <section id="gameScreen" class="hidden w-full max-w-[1280px] flex flex-col gap-3 my-1">
+    <!-- HUD Bar Atas -->
+    <div class="glass-card w-full rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- HUD Info Pemain -->
+      <div id="hudSoloInfo" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#1b5e43] text-white flex items-center justify-center text-lg shadow-sm shrink-0">🚙</div>
+        <div class="min-w-0">
+          <div id="hudName" class="font-display font-bold text-sm sm:text-base text-emerald-950 truncate">Pemain</div>
+          <div class="text-[11px] font-bold text-emerald-700">Kelas: <span id="hudRoom" class="bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded-md font-extrabold">VI-A</span></div>
         </div>
       </div>
 
@@ -289,6 +314,7 @@
           <div class="text-[9px] font-extrabold uppercase text-sky-700 leading-none">Waktu</div>
           <div id="hudTimer" class="font-display font-bold text-base sm:text-lg text-sky-900 leading-tight">03:00</div>
         </div>
+        <button id="btnFullscreen" type="button" title="Layar Penuh" class="w-9 h-9 rounded-xl bg-white border border-emerald-200 text-base flex items-center justify-center shadow-sm hover:bg-emerald-50 cursor-pointer">⛶</button>
         <button id="btnMute" type="button" title="Suara" class="w-9 h-9 rounded-xl bg-white border border-emerald-200 text-lg flex items-center justify-center shadow-sm hover:bg-emerald-50 cursor-pointer">🔊</button>
         <button id="btnOpenRankGame" type="button" class="px-2.5 h-9 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs hover:bg-amber-200 cursor-pointer">🏆 Rank</button>
         <button id="btnOpenTeacherGame" type="button" title="Mode Guru" class="w-9 h-9 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold text-sm flex items-center justify-center hover:bg-emerald-200 cursor-pointer">🔧</button>
@@ -302,16 +328,16 @@
     </div>
 
     <!-- Area Utama: Arena Kiri + Panel Koleksi Kanan -->
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-4 items-start w-full">
       <!-- Kolom Kiri: Arena & D-Pad -->
       <div class="flex flex-col items-center gap-3 w-full">
-        <div id="arenaFrameBox" class="arena-frame w-full max-w-[560px] rounded-[24px] p-2.5 sm:p-3">
+        <div id="arenaFrameBox" class="arena-frame w-full max-w-[600px] rounded-[24px] p-2.5 sm:p-3">
           <div id="canvasWrapper" class="arena-inner w-full aspect-square rounded-2xl p-1">
             <canvas id="gameCanvas"></canvas>
           </div>
         </div>
 
-        <!-- D-Pad Solo -->
+        <!-- D-Pad -->
         <div id="dpadSolo" class="grid grid-cols-3 gap-2 w-44 sm:w-48 select-none">
           <div></div>
           <button id="btnUp" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Atas">▲</button>
@@ -319,32 +345,6 @@
           <button id="btnLeft" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Kiri">◀</button>
           <button id="btnDown" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Bawah">▼</button>
           <button id="btnRight" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Kanan">▶</button>
-        </div>
-
-        <!-- D-Pad Dual VS -->
-        <div id="dpadVs" class="hidden w-full max-w-[580px] flex items-center justify-between gap-4 px-1 select-none">
-          <div class="flex flex-col items-center gap-1">
-            <span class="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">Mobil A (WASD)</span>
-            <div class="grid grid-cols-3 gap-1.5 w-36">
-              <div></div>
-              <button id="btnP1Up" type="button" class="dpad-btn h-10 rounded-xl font-bold text-base flex items-center justify-center cursor-pointer">W</button>
-              <div></div>
-              <button id="btnP1Left" type="button" class="dpad-btn h-10 rounded-xl font-bold text-base flex items-center justify-center cursor-pointer">A</button>
-              <button id="btnP1Down" type="button" class="dpad-btn h-10 rounded-xl font-bold text-base flex items-center justify-center cursor-pointer">S</button>
-              <button id="btnP1Right" type="button" class="dpad-btn h-10 rounded-xl font-bold text-base flex items-center justify-center cursor-pointer">D</button>
-            </div>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <span class="text-[10px] font-extrabold text-sky-800 bg-sky-100 px-2 py-0.5 rounded-full">Mobil B (Panah)</span>
-            <div class="grid grid-cols-3 gap-1.5 w-36">
-              <div></div>
-              <button id="btnP2Up" type="button" class="dpad-btn h-10 rounded-xl font-bold text-base flex items-center justify-center cursor-pointer">▲</button>
-              <div></div>
-              <button id="btnP2Left" type="button" class="dpad-btn h-10 rounded-xl font-bold text-base flex items-center justify-center cursor-pointer">◀</button>
-              <button id="btnP2Down" type="button" class="dpad-btn h-10 rounded-xl font-bold text-base flex items-center justify-center cursor-pointer">▼</button>
-              <button id="btnP2Right" type="button" class="dpad-btn h-10 rounded-xl font-bold text-base flex items-center justify-center cursor-pointer">▶</button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -859,24 +859,24 @@
       stars = [];
       const totalStars = isVs ? 5 : STAR_COUNT;
       for (let i = 0; i < totalStars; i++) spawnStar();
+      document.getElementById("hudSoloInfo").classList.remove("hidden");
+      document.getElementById("hudSoloScoreBox").classList.remove("hidden");
+      document.getElementById("dpadSolo").classList.remove("hidden");
+      document.getElementById("arenaFrameBox").classList.add("max-w-[600px]");
+
+      segments = [{ x: 3, y: 6 }];
+      segments2 = [];
+      generateGrassDecor();
+
+      stars = [];
+      for (let i = 0; i < STAR_COUNT; i++) spawnStar();
 
       magnifiers = [];
-      if (isVs) {
-        magnifier = null;
-        const totalMag = appConfig.animals.length || 10;
-        for (let i = 0; i < totalMag; i++) {
-          const c = getRandomFreeCell();
-          magnifiers.push({ x: c.x, y: c.y, pulse: i * 0.5 });
-        }
-      } else {
-        spawnMagnifier();
-      }
+      spawnMagnifier();
 
       updateHUD();
       renderSideCollection();
-      setToast(isVs
-        ? "Rebutan 10 🔍 Kaca Pembesar! Mobil A (WASD) vs Mobil B (Panah)!"
-        : "Cari 🔍 Kaca Pembesar untuk membuka potret Satwa Nusantara!");
+      setToast("Cari 🔍 Kaca Pembesar untuk membuka potret Satwa Nusantara!");
       resizeCanvas();
 
       lastFrameTime = performance.now();
@@ -1584,28 +1584,6 @@
     document.getElementById("btnDown").onclick = () => setDirection(0, 1, 1);
     document.getElementById("btnLeft").onclick = () => setDirection(-1, 0, 1);
     document.getElementById("btnRight").onclick = () => setDirection(1, 0, 1);
-    document.getElementById("btnP1Up").onclick = () => setDirection(0, -1, 1);
-    document.getElementById("btnP1Down").onclick = () => setDirection(0, 1, 1);
-    document.getElementById("btnP1Left").onclick = () => setDirection(-1, 0, 1);
-    document.getElementById("btnP1Right").onclick = () => setDirection(1, 0, 1);
-    document.getElementById("btnP2Up").onclick = () => setDirection(0, -1, 2);
-    document.getElementById("btnP2Down").onclick = () => setDirection(0, 1, 2);
-    document.getElementById("btnP2Left").onclick = () => setDirection(-1, 0, 2);
-    document.getElementById("btnP2Right").onclick = () => setDirection(1, 0, 2);
-
-    document.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        gameMode = btn.dataset.mode;
-        document.querySelectorAll(".mode-btn").forEach(b => {
-          b.classList.toggle("class-btn-active", b === btn);
-          b.classList.toggle("class-btn-idle", b !== btn);
-        });
-        const isVs = gameMode === "vs";
-        document.getElementById("soloNameWrap").classList.toggle("hidden", isVs);
-        document.getElementById("vsNamesWrap").classList.toggle("hidden", !isVs);
-        document.getElementById("modeHintText").classList.toggle("hidden", !isVs);
-      });
-    });
 
     document.querySelectorAll(".class-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1619,25 +1597,31 @@
 
     document.getElementById("btnStart").onclick = () => {
       const err = document.getElementById("startError");
-      if (gameMode === "vs") {
-        player1Name = document.getElementById("player1Name").value.trim() || "Tim A";
-        player2Name = document.getElementById("player2Name").value.trim() || "Tim B";
-        playerName = player1Name;
-      } else {
-        const val = document.getElementById("playerName").value.trim();
-        if (!val) {
-          err.textContent = "Isi dulu Nama Lengkap sebelum mulai bermain ya!";
-          err.classList.remove("hidden");
-          return;
-        }
-        playerName = val;
+      gameMode = "solo";
+      const val = document.getElementById("playerName").value.trim();
+      if (!val) {
+        err.textContent = "Isi dulu Nama Lengkap sebelum mulai bermain ya!";
+        err.classList.remove("hidden");
+        return;
       }
+      playerName = val;
       initAudio();
       err.classList.add("hidden");
       document.getElementById("startScreen").classList.add("hidden");
       document.getElementById("gameScreen").classList.remove("hidden");
       initGame();
     };
+
+    document.getElementById("btnFullscreen").onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    };
+    document.addEventListener("fullscreenchange", () => {
+      if (gameRunning) setTimeout(resizeCanvas, 100);
+    });
 
     document.getElementById("btnMute").onclick = () => {
       isMuted = !isMuted;
