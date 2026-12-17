@@ -9,13 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --forest-dark: #1b5e43;
-      --forest-mid: #247353;
-      --cream: #fdfcf7;
-      --amber: #f5b642;
-      --amber-dark: #d8961e;
-    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
@@ -111,9 +104,8 @@
 </head>
 <body class="p-3 sm:p-5 flex flex-col items-center justify-center">
 
-  <!-- ==================== START SCREEN ==================== -->
+  <!-- ==================== HALAMAN AWAL ==================== -->
   <main id="startScreen" class="w-full max-w-[560px] glass-card rounded-[28px] overflow-hidden animate-pop my-2">
-    <!-- Hero Hijau Hutan -->
     <div class="hero-forest px-6 pt-5 pb-6 text-white">
       <div class="flex items-center justify-between gap-2 mb-4">
         <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/20 backdrop-blur px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase">
@@ -134,7 +126,6 @@
             Kemudikan jip, jawab kuis, dan temukan 10 satwa Nusantara!
           </p>
         </div>
-        <!-- Ilustrasi SVG Mobil Jeep -->
         <div class="w-[34%] flex justify-end shrink-0">
           <svg viewBox="0 0 180 130" class="w-full max-w-[160px] drop-shadow-lg" aria-hidden="true">
             <circle cx="132" cy="30" r="18" fill="#f5c856" opacity="0.9"/>
@@ -157,9 +148,7 @@
       </div>
     </div>
 
-    <!-- Body Card -->
     <div class="p-5 sm:p-6 bg-[#fdfcf7]">
-      <!-- Petunjuk Bermain -->
       <div class="bg-[#eef6f0] border border-[#cde0d1] rounded-2xl p-4 mb-5">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="font-display font-bold text-base text-[#163a2a]">Petunjuk Bermain</h2>
@@ -185,9 +174,8 @@
         </ul>
       </div>
 
-      <!-- Form Mode, Nama & Kelas -->
       <div class="space-y-3.5 text-left mb-5">
-        <div id="soloNameWrap">
+        <div>
           <label for="playerName" class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">NAMA PEMAIN</label>
           <input id="playerName" type="text" maxlength="24" placeholder="Ketik nama lengkap kamu..."
             class="w-full px-4 py-2.5 rounded-xl border border-[#d6e4d8] bg-white focus:border-[#1b5e43] focus:ring-2 focus:ring-[#1b5e43]/15 focus:outline-none text-[#163a2a] font-bold text-sm transition" />
@@ -216,12 +204,10 @@
     </div>
   </main>
 
-  <!-- ==================== GAME SCREEN ==================== -->
+  <!-- ==================== LAYAR PERMAINAN ==================== -->
   <section id="gameScreen" class="hidden w-full max-w-[1280px] flex flex-col gap-3 my-1">
-    <!-- HUD Bar Atas -->
     <div class="glass-card w-full rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <!-- HUD Info Pemain -->
-      <div id="hudSoloInfo" class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-[#1b5e43] text-white flex items-center justify-center text-lg shadow-sm shrink-0">🚙</div>
         <div class="min-w-0">
           <div id="hudName" class="font-display font-bold text-sm sm:text-base text-emerald-950 truncate">Pemain</div>
@@ -230,7 +216,7 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <div id="hudSoloScoreBox" class="bg-amber-50 border-2 border-amber-200 rounded-xl px-2.5 py-1 text-center min-w-[64px]">
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-xl px-2.5 py-1 text-center min-w-[64px]">
           <div class="text-[9px] font-extrabold uppercase text-amber-700 leading-none">Skor</div>
           <div id="hudScore" class="font-display font-bold text-base sm:text-lg text-amber-900 leading-tight">0</div>
         </div>
@@ -250,23 +236,19 @@
       </div>
     </div>
 
-    <!-- Toast Info -->
     <div id="gameToast" class="text-center text-xs sm:text-sm font-bold text-emerald-900 bg-white/85 border border-emerald-200 rounded-xl px-3 py-1.5 shadow-sm">
       Cari 🔍 Kaca Pembesar untuk membuka potret Satwa Nusantara!
     </div>
 
-    <!-- Area Utama: Arena Kiri + Panel Koleksi Kanan -->
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-4 items-start w-full">
-      <!-- Kolom Kiri: Arena & D-Pad -->
       <div class="flex flex-col items-center gap-3 w-full">
-        <div id="arenaFrameBox" class="arena-frame w-full max-w-[600px] rounded-[24px] p-2.5 sm:p-3">
+        <div class="arena-frame w-full max-w-[600px] rounded-[24px] p-2.5 sm:p-3">
           <div id="canvasWrapper" class="arena-inner w-full aspect-square rounded-2xl p-1">
             <canvas id="gameCanvas"></canvas>
           </div>
         </div>
 
-        <!-- D-Pad -->
-        <div id="dpadSolo" class="grid grid-cols-3 gap-2 w-44 sm:w-48 select-none">
+        <div class="grid grid-cols-3 gap-2 w-44 sm:w-48 select-none">
           <div></div>
           <button id="btnUp" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Atas">▲</button>
           <div></div>
@@ -276,7 +258,6 @@
         </div>
       </div>
 
-      <!-- Kolom Kanan: Panel Koleksi Satwa Real-Time -->
       <aside class="glass-card w-full rounded-[24px] p-3.5 sm:p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -362,7 +343,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL RANK BOARD ==================== -->
+  <!-- ==================== MODAL PAPAN PERINGKAT ==================== -->
   <div id="rankModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="bg-[#fdfcf7] border-2 border-emerald-200 w-full max-w-md rounded-[28px] p-5 shadow-2xl animate-pop max-h-[88vh] flex flex-col">
       <div class="flex items-center justify-between mb-3">
@@ -386,7 +367,6 @@
         <button id="btnCloseTeacher" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 cursor-pointer">✕</button>
       </div>
 
-      <!-- Login PIN -->
       <div id="teacherPinView" class="py-6 text-center space-y-3">
         <p class="text-sm font-bold text-emerald-800">Masukkan PIN Guru (default: <code class="bg-emerald-100 px-1.5 py-0.5 rounded">1234</code>)</p>
         <input id="teacherPinInput" type="password" maxlength="8" placeholder="PIN" class="w-40 text-center px-4 py-2.5 rounded-xl border-2 border-emerald-300 font-display font-bold text-lg focus:outline-none focus:border-emerald-600" />
@@ -396,7 +376,6 @@
         <p id="teacherPinError" class="hidden text-xs font-bold text-red-600">PIN salah!</p>
       </div>
 
-      <!-- Panel Editor -->
       <div id="teacherEditorView" class="hidden flex-col flex-1 overflow-hidden">
         <div class="grid grid-cols-4 gap-1.5 mb-3">
           <button type="button" data-ttab="quiz" class="ttab class-btn-active py-2 rounded-xl border text-xs font-bold cursor-pointer">Soal</button>
@@ -410,14 +389,14 @@
   </div>
 
   <script>
-    // ==================== KONFIGURASI FIREBASE ====================
+    // ==================== KONFIGURASI ====================
     const FIREBASE_DB_URL = "https://game-edukasi-siswa-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const CONFIG_KEY = "jejak_satwa_config_v3";
-    const LOCAL_RANK_KEY = "jejak_satwa_rank_v3";
+    const CONFIG_KEY = "jejak_satwa_config_v4";
+    const LOCAL_RANK_KEY = "jejak_satwa_rank_v4";
     const GRID_SIZE = 12;
     const STAR_COUNT = 3;
 
-    // ==================== DATA 10 SATWA NUSANTARA ====================
+    // ==================== 10 SATWA NUSANTARA ====================
     const DEFAULT_ANIMALS = [
       {
         id: 1, name: "Orangutan", region: "Kalimantan", emoji: "🦧", color: "#fb923c",
@@ -491,7 +470,7 @@
       }
     ];
 
-    // ==================== DATA 10 SOAL IPAS ====================
+    // ==================== 10 SOAL IPAS ====================
     const DEFAULT_QUIZZES = [
       { topic: "Keanekaragaman Satwa", q: "Orangutan dijuluki 'tukang kebun hutan' karena...", options: ["Membantu menyebarkan biji pohon melalui kotorannya", "Suka memetik bunga untuk hiasan", "Membuat sarang di dalam tanah", "Hanya makan daun kering"], answer: 0 },
       { topic: "Ciri Khusus Satwa", q: "Cara peneliti mengenali satu Harimau Sumatra dengan lainnya adalah melalui...", options: ["Bentuk telinganya", "Pola belang pada tubuhnya", "Panjang ekornya", "Suara aumannya"], answer: 1 },
@@ -507,105 +486,100 @@
 
     const DEFAULT_SETTINGS = { timerSec: 180, starPoints: 10, magPoints: 150, pin: "1234" };
 
+    function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
     function loadConfig() {
       try {
         const raw = localStorage.getItem(CONFIG_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
-            animals: Array.isArray(parsed.animals) && parsed.animals.length === 10 ? parsed.animals : structuredClone(DEFAULT_ANIMALS),
-            quizzes: Array.isArray(parsed.quizzes) && parsed.quizzes.length > 0 ? parsed.quizzes : structuredClone(DEFAULT_QUIZZES),
+            animals: Array.isArray(parsed.animals) && parsed.animals.length === 10 ? parsed.animals : clone(DEFAULT_ANIMALS),
+            quizzes: Array.isArray(parsed.quizzes) && parsed.quizzes.length > 0 ? parsed.quizzes : clone(DEFAULT_QUIZZES),
             settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }
           };
         }
       } catch (e) {}
-      return { animals: structuredClone(DEFAULT_ANIMALS), quizzes: structuredClone(DEFAULT_QUIZZES), settings: { ...DEFAULT_SETTINGS } };
+      return { animals: clone(DEFAULT_ANIMALS), quizzes: clone(DEFAULT_QUIZZES), settings: { ...DEFAULT_SETTINGS } };
     }
     let appConfig = loadConfig();
     function saveConfig() {
       try { localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig)); } catch (e) {}
     }
 
-    // ==================== WEB AUDIO API (SUARA SINTETIS) ====================
+    // ==================== WEB AUDIO API ====================
     let audioCtx = null;
     let isMuted = false;
     function initAudio() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      } catch (e) {}
     }
     function playTickSound(urgent = false) {
       if (isMuted || !audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(urgent ? 1050 : 780, audioCtx.currentTime);
-      gain.gain.setValueAtTime(urgent ? 0.08 : 0.035, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.06);
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(urgent ? 1050 : 780, audioCtx.currentTime);
+        gain.gain.setValueAtTime(urgent ? 0.08 : 0.035, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.06);
+      } catch (e) {}
     }
     function playCorrectSound() {
       if (isMuted || !audioCtx) return;
-      [523.25, 659.25, 783.99].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const t = audioCtx.currentTime + i * 0.09;
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.12, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(t); osc.stop(t + 0.24);
-      });
+      try {
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const t = audioCtx.currentTime + i * 0.09;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.12, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + 0.24);
+        });
+      } catch (e) {}
     }
     function playWrongSound() {
       if (isMuted || !audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
-      osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.24);
-      gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.28);
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+        osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.24);
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.28);
+      } catch (e) {}
     }
 
     // ==================== STATE PERMAINAN ====================
-    let gameMode = "solo";
     let playerName = "";
-    let player1Name = "Tim A";
-    let player2Name = "Tim B";
     let selectedClass = "VI-A";
-    let activeGridSize = GRID_SIZE;
-    let activeQuizOwner = 1;
-
     let score = 0;
-    let score2 = 0;
     let timeLeft = 180;
     let unlockedAnimals = [];
-    let animalOwners = {};
     let usedQuizIndexes = [];
 
     let segments = [];
     let direction = { x: 1, y: 0 };
     let nextDirection = { x: 1, y: 0 };
-    let segments2 = [];
-    let direction2 = { x: -1, y: 0 };
-    let nextDirection2 = { x: -1, y: 0 };
-
     let stars = [];
     let magnifier = null;
-    let magnifiers = [];
     let grassDecor = [];
     let particles = [];
     let floatingTexts = [];
 
     let hitCooldown = 0;
-    let hitCooldown2 = 0;
     let screenShake = 0;
     let gameRunning = false;
     let gamePaused = false;
@@ -636,7 +610,7 @@
       canvas.width = size * dpr;
       canvas.height = size * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      tileSize = size / activeGridSize;
+      tileSize = size / GRID_SIZE;
       renderGame();
     }
     window.addEventListener("resize", () => { if (gameRunning) resizeCanvas(); });
@@ -663,16 +637,8 @@
 
         if (isUnlocked) {
           const check = document.createElement("span");
-          const owner = animalOwners[a.id];
-          if (gameMode === "vs" && owner) {
-            check.className = owner === 1
-              ? "absolute top-1.5 right-1.5 z-10 px-1.5 h-5 rounded-full bg-amber-400 border border-white text-amber-950 text-[10px] font-extrabold flex items-center justify-center shadow"
-              : "absolute top-1.5 right-1.5 z-10 px-1.5 h-5 rounded-full bg-sky-500 border border-white text-white text-[10px] font-extrabold flex items-center justify-center shadow";
-            check.textContent = owner === 1 ? "A" : "B";
-          } else {
-            check.className = "absolute top-1.5 right-1.5 z-10 w-5 h-5 rounded-full bg-emerald-500 border border-white text-white text-[10px] font-extrabold flex items-center justify-center shadow";
-            check.textContent = "✓";
-          }
+          check.className = "absolute top-1.5 right-1.5 z-10 w-5 h-5 rounded-full bg-emerald-500 border border-white text-white text-[10px] font-extrabold flex items-center justify-center shadow";
+          check.textContent = "✓";
           card.appendChild(check);
         }
 
@@ -683,7 +649,12 @@
           img.src = a.img;
           img.alt = a.name;
           img.className = "w-full h-full object-contain";
-          img.onerror = () => { img.replaceWith(Object.assign(document.createElement("span"), { className: "text-3xl", textContent: a.emoji || "🐾" })); };
+          img.onerror = () => {
+            const fallback = document.createElement("span");
+            fallback.className = "text-3xl";
+            fallback.textContent = a.emoji || "🐾";
+            img.replaceWith(fallback);
+          };
           thumbWrap.appendChild(img);
           card.addEventListener("click", () => {
             gamePaused = true;
@@ -706,59 +677,46 @@
     // ==================== INISIALISASI GAME ====================
     function generateGrassDecor() {
       grassDecor = [];
-      for (let y = 0; y < activeGridSize; y++) {
-        for (let x = 0; x < activeGridSize; x++) {
+      for (let y = 0; y < GRID_SIZE; y++) {
+        for (let x = 0; x < GRID_SIZE; x++) {
           const seed = (x * 37 + y * 91) % 100;
           if (seed < 14) grassDecor.push({ x, y, type: "flower", color: seed % 2 === 0 ? "#fef08a" : "#fbcfe8" });
-          else if (seed > 86) grassDecor.push({ x, y, type: "tuft" });
         }
       }
     }
-
     function isCellOccupied(x, y) {
       if (segments.some(s => s.x === x && s.y === y)) return true;
-      if (gameMode === "vs" && segments2.some(s => s.x === x && s.y === y)) return true;
       if (stars.some(st => st.x === x && st.y === y)) return true;
       if (magnifier && magnifier.x === x && magnifier.y === y) return true;
-      if (magnifiers.some(m => m.x === x && m.y === y)) return true;
       return false;
     }
-
     function getRandomFreeCell() {
       for (let i = 0; i < 300; i++) {
-        const x = Math.floor(Math.random() * activeGridSize);
-        const y = Math.floor(Math.random() * activeGridSize);
+        const x = Math.floor(Math.random() * GRID_SIZE);
+        const y = Math.floor(Math.random() * GRID_SIZE);
         if (!isCellOccupied(x, y)) return { x, y };
       }
       return { x: 0, y: 0 };
     }
-
     function spawnStar() {
       const c = getRandomFreeCell();
-      stars.push({ x: c.x, y: c.y, pulse: Math.random() * Math.PI * 2 });
+      stars.push({ x: c.x, y: c.y });
     }
     function spawnMagnifier() {
       const c = getRandomFreeCell();
-      magnifier = { x: c.x, y: c.y, pulse: 0 };
+      magnifier = { x: c.x, y: c.y };
     }
 
     function initGame() {
-      const isVs = gameMode === "vs";
-      activeGridSize = isVs ? 16 : GRID_SIZE;
       score = 0;
-      score2 = 0;
       timeLeft = Number(appConfig.settings.timerSec) || 180;
       unlockedAnimals = [];
-      animalOwners = {};
       usedQuizIndexes = [];
       particles = [];
       floatingTexts = [];
       direction = { x: 1, y: 0 };
       nextDirection = { x: 1, y: 0 };
-      direction2 = { x: -1, y: 0 };
-      nextDirection2 = { x: -1, y: 0 };
       hitCooldown = 0;
-      hitCooldown2 = 0;
       screenShake = 0;
       gamePaused = false;
       gameOver = false;
@@ -766,19 +724,10 @@
       moveAccumulator = 0;
       secondAccumulator = 0;
 
-      document.getElementById("hudSoloInfo").classList.remove("hidden");
-      document.getElementById("hudSoloScoreBox").classList.remove("hidden");
-      document.getElementById("dpadSolo").classList.remove("hidden");
-      document.getElementById("arenaFrameBox").classList.add("max-w-[600px]");
-
       segments = [{ x: 3, y: 6 }];
-      segments2 = [];
       generateGrassDecor();
-
       stars = [];
       for (let i = 0; i < STAR_COUNT; i++) spawnStar();
-
-      magnifiers = [];
       spawnMagnifier();
 
       updateHUD();
@@ -797,17 +746,6 @@
       document.getElementById("hudScore").textContent = score;
       document.getElementById("hudAnimals").textContent = `${unlockedAnimals.length}/${appConfig.animals.length}`;
       document.getElementById("hudTimer").textContent = formatTime(timeLeft);
-
-      if (gameMode === "vs") {
-        const p1Count = Object.values(animalOwners).filter(v => v === 1).length;
-        const p2Count = Object.values(animalOwners).filter(v => v === 2).length;
-        document.getElementById("hudP1Name").textContent = player1Name;
-        document.getElementById("hudP1Score").textContent = score;
-        document.getElementById("hudP1Animals").textContent = p1Count;
-        document.getElementById("hudP2Name").textContent = player2Name;
-        document.getElementById("hudP2Score").textContent = score2;
-        document.getElementById("hudP2Animals").textContent = p2Count;
-      }
 
       const timerBox = document.getElementById("timerBox");
       if (timeLeft <= 15) timerBox.className = "bg-red-100 border-2 border-red-400 rounded-xl px-2.5 py-1 text-center min-w-[68px] animate-pulse";
@@ -846,17 +784,14 @@
           }
         }
 
-        const speedMs = gameMode === "vs" ? 210 : 230;
         moveAccumulator += dt;
-        if (moveAccumulator >= speedMs) {
-          moveAccumulator -= speedMs;
-          stepSingleJeep(1);
-          if (gameMode === "vs" && !gamePaused) stepSingleJeep(2);
+        if (moveAccumulator >= 230) {
+          moveAccumulator -= 230;
+          stepJeep();
         }
       }
 
       if (hitCooldown > 0) hitCooldown = Math.max(0, hitCooldown - dt);
-      if (hitCooldown2 > 0) hitCooldown2 = Math.max(0, hitCooldown2 - dt);
       if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 0.03);
 
       particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life -= 0.035; });
@@ -868,54 +803,34 @@
       rafId = requestAnimationFrame(gameLoop);
     }
 
-    function stepSingleJeep(playerNum) {
-      const isP2 = playerNum === 2;
-      const segs = isP2 ? segments2 : segments;
-      let dir = isP2 ? { ...nextDirection2 } : { ...nextDirection };
-      if (isP2) direction2 = dir; else direction = dir;
+    function stepJeep() {
+      direction = { ...nextDirection };
+      const head = segments[0];
+      const tx = head.x + direction.x;
+      const ty = head.y + direction.y;
 
-      const otherSegs = gameMode === "vs" ? (isP2 ? segments : segments2) : [];
-      const head = segs[0];
-      const tx = head.x + dir.x;
-      const ty = head.y + dir.y;
-
-      // Tabrak pagar
-      if (tx < 0 || tx >= activeGridSize || ty < 0 || ty >= activeGridSize) {
-        const cd = isP2 ? hitCooldown2 : hitCooldown;
-        if (cd <= 0) {
-          if (gameMode === "vs") {
-            if (isP2) score2 = Math.max(0, score2 - 10); else score = Math.max(0, score - 10);
-            spawnFloatingText(head.x, head.y, "-10", "#dc2626");
-          } else {
-            timeLeft = Math.max(1, timeLeft - 5);
-            spawnFloatingText(head.x, head.y, "-5 dtk", "#dc2626");
-            setToast("Awas pagar hutan! Waktu berkurang 5 detik.");
-          }
-          if (isP2) hitCooldown2 = 600; else hitCooldown = 600;
+      if (tx < 0 || tx >= GRID_SIZE || ty < 0 || ty >= GRID_SIZE) {
+        if (hitCooldown <= 0) {
+          timeLeft = Math.max(1, timeLeft - 5);
+          spawnFloatingText(head.x, head.y, "-5 dtk", "#dc2626");
+          setToast("Awas pagar hutan! Waktu berkurang 5 detik.");
+          hitCooldown = 600;
           screenShake = 6;
           spawnParticles(head.x, head.y, "#f87171", 10);
           updateHUD();
         }
-        const bounce = { x: -dir.x, y: -dir.y };
-        if (isP2) { nextDirection2 = bounce; direction2 = bounce; } else { nextDirection = bounce; direction = bounce; }
+        const bounce = { x: -direction.x, y: -direction.y };
+        nextDirection = bounce;
+        direction = bounce;
         return;
       }
 
-      // Tabrak gerbong
-      const hitSelf = segs.length > 2 && segs.slice(1).some(s => s.x === tx && s.y === ty);
-      const hitOther = otherSegs.some(s => s.x === tx && s.y === ty);
-      if (hitSelf || hitOther) {
-        const cd = isP2 ? hitCooldown2 : hitCooldown;
-        if (cd <= 0) {
-          if (gameMode === "vs") {
-            if (isP2) score2 = Math.max(0, score2 - 10); else score = Math.max(0, score - 10);
-            spawnFloatingText(head.x, head.y, "-10", "#ea580c");
-          } else {
-            timeLeft = Math.max(1, timeLeft - 5);
-            spawnFloatingText(head.x, head.y, "-5 dtk", "#ea580c");
-            setToast("Hati-hati menyenggol gerbong! (-5 detik)");
-          }
-          if (isP2) hitCooldown2 = 650; else hitCooldown = 650;
+      if (segments.length > 2 && segments.slice(1).some(s => s.x === tx && s.y === ty)) {
+        if (hitCooldown <= 0) {
+          timeLeft = Math.max(1, timeLeft - 5);
+          spawnFloatingText(head.x, head.y, "-5 dtk", "#ea580c");
+          setToast("Hati-hati menyenggol gerbong! (-5 detik)");
+          hitCooldown = 650;
           screenShake = 6;
           spawnParticles(head.x, head.y, "#fb923c", 10);
           updateHUD();
@@ -923,33 +838,23 @@
         return;
       }
 
-      for (let i = segs.length - 1; i > 0; i--) segs[i] = { ...segs[i - 1] };
-      segs[0] = { x: tx, y: ty };
+      for (let i = segments.length - 1; i > 0; i--) segments[i] = { ...segments[i - 1] };
+      segments[0] = { x: tx, y: ty };
 
-      // Ambil bintang
       const sIdx = stars.findIndex(st => st.x === tx && st.y === ty);
       if (sIdx !== -1) {
         const pts = Number(appConfig.settings.starPoints) || 10;
-        if (isP2) score2 += pts; else score += pts;
+        score += pts;
         spawnParticles(tx, ty, "#fde047", 14);
-        spawnFloatingText(tx, ty, `+${pts}`, isP2 ? "#0284c7" : "#b45309");
+        spawnFloatingText(tx, ty, `+${pts}`, "#b45309");
         stars.splice(sIdx, 1);
         spawnStar();
         updateHUD();
       }
 
-      // Ambil kaca pembesar
-      if (!gamePaused) {
-        if (gameMode === "vs") {
-          const mIdx = magnifiers.findIndex(m => m.x === tx && m.y === ty);
-          if (mIdx !== -1) {
-            spawnParticles(tx, ty, isP2 ? "#38bdf8" : "#fbbf24", 18);
-            openQuizModal(playerNum, mIdx);
-          }
-        } else if (magnifier && magnifier.x === tx && magnifier.y === ty) {
-          spawnParticles(tx, ty, "#fbbf24", 18);
-          openQuizModal(playerNum, -1);
-        }
+      if (!gamePaused && magnifier && magnifier.x === tx && magnifier.y === ty) {
+        spawnParticles(tx, ty, "#fbbf24", 18);
+        openQuizModal();
       }
     }
 
@@ -959,8 +864,8 @@
         ctx.translate((Math.random() - 0.5) * screenShake * 1.4, (Math.random() - 0.5) * screenShake * 1.4);
       }
 
-      for (let y = 0; y < activeGridSize; y++) {
-        for (let x = 0; x < activeGridSize; x++) {
+      for (let y = 0; y < GRID_SIZE; y++) {
+        for (let x = 0; x < GRID_SIZE; x++) {
           const px = x * tileSize;
           const py = y * tileSize;
           ctx.fillStyle = (x + y) % 2 === 0 ? "#86efac" : "#4ade80";
@@ -969,7 +874,6 @@
           ctx.lineWidth = 1;
           ctx.strokeRect(px, py, tileSize, tileSize);
 
-          // Titik koordinat halus di setiap petak
           ctx.fillStyle = "rgba(20, 83, 45, 0.28)";
           ctx.beginPath();
           ctx.arc(px + tileSize * 0.5, py + tileSize * 0.5, Math.max(1.5, tileSize * 0.05), 0, Math.PI * 2);
@@ -977,19 +881,15 @@
         }
       }
 
-      // Dekorasi bunga & rumput
       for (const d of grassDecor) {
         const cx = (d.x + 0.5) * tileSize;
         const cy = (d.y + 0.5) * tileSize;
-        if (d.type === "flower") {
-          ctx.fillStyle = d.color;
-          ctx.beginPath();
-          ctx.arc(cx - tileSize * 0.22, cy - tileSize * 0.2, tileSize * 0.07, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.fillStyle = d.color;
+        ctx.beginPath();
+        ctx.arc(cx - tileSize * 0.22, cy - tileSize * 0.2, tileSize * 0.07, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      // Bintang
       const pulse = Math.sin(now / 260) * 0.08;
       for (const st of stars) {
         ctx.save();
@@ -1002,11 +902,10 @@
         ctx.restore();
       }
 
-      // Kaca Pembesar
-      const drawMag = (m) => {
+      if (magnifier) {
         ctx.save();
-        ctx.translate((m.x + 0.5) * tileSize, (m.y + 0.5) * tileSize);
-        ctx.scale(1 + Math.sin(now / 200 + (m.pulse || 0)) * 0.1, 1 + Math.sin(now / 200 + (m.pulse || 0)) * 0.1);
+        ctx.translate((magnifier.x + 0.5) * tileSize, (magnifier.y + 0.5) * tileSize);
+        ctx.scale(1 + Math.sin(now / 200) * 0.1, 1 + Math.sin(now / 200) * 0.1);
         ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
         ctx.beginPath();
         ctx.arc(0, 0, tileSize * 0.38, 0, Math.PI * 2);
@@ -1019,29 +918,14 @@
         ctx.textBaseline = "middle";
         ctx.fillText("🔍", 0, 1);
         ctx.restore();
-      };
-      if (gameMode === "vs") magnifiers.forEach(drawMag);
-      else if (magnifier) drawMag(magnifier);
+      }
 
-      // Gerbong & Jeep A
-      const p1Ids = Object.keys(animalOwners).filter(id => animalOwners[id] === 1).map(Number);
       for (let i = segments.length - 1; i >= 1; i--) {
-        const a = appConfig.animals.find(x => x.id === p1Ids[i - 1]) || appConfig.animals[(i - 1) % appConfig.animals.length];
-        drawWagon(segments[i].x, segments[i].y, a, "#f59e0b");
+        const a = appConfig.animals.find(x => x.id === unlockedAnimals[i - 1]) || appConfig.animals[(i - 1) % appConfig.animals.length];
+        drawWagon(segments[i].x, segments[i].y, a);
       }
-      if (segments.length > 0) drawJeep(segments[0].x, segments[0].y, direction, "A");
+      if (segments.length > 0) drawJeep(segments[0].x, segments[0].y, direction);
 
-      // Gerbong & Jeep B
-      if (gameMode === "vs") {
-        const p2Ids = Object.keys(animalOwners).filter(id => animalOwners[id] === 2).map(Number);
-        for (let i = segments2.length - 1; i >= 1; i--) {
-          const a = appConfig.animals.find(x => x.id === p2Ids[i - 1]) || appConfig.animals[(i - 1) % appConfig.animals.length];
-          drawWagon(segments2[i].x, segments2[i].y, a, "#0284c7");
-        }
-        if (segments2.length > 0) drawJeep(segments2[0].x, segments2[0].y, direction2, "B");
-      }
-
-      // Partikel & teks melayang
       for (const p of particles) {
         ctx.globalAlpha = Math.max(0, p.life);
         ctx.fillStyle = p.color;
@@ -1061,7 +945,7 @@
       ctx.restore();
     }
 
-    function drawWagon(gx, gy, animal, borderColor) {
+    function drawWagon(gx, gy, animal) {
       const cx = (gx + 0.5) * tileSize;
       const cy = (gy + 0.5) * tileSize;
       const w = tileSize * 0.78;
@@ -1069,7 +953,7 @@
       ctx.save();
       ctx.translate(cx, cy);
       ctx.fillStyle = animal ? animal.color : "#10b981";
-      ctx.strokeStyle = borderColor;
+      ctx.strokeStyle = "#f59e0b";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.roundRect(-w / 2, -h / 2, w, h, 8);
@@ -1082,8 +966,7 @@
       ctx.restore();
     }
 
-    function drawJeep(gx, gy, dir, team = "A") {
-      const isB = team === "B";
+    function drawJeep(gx, gy, dir) {
       const cx = (gx + 0.5) * tileSize;
       const cy = (gy + 0.5) * tileSize;
       const w = tileSize * 0.86;
@@ -1098,17 +981,17 @@
       ctx.fillRect(w * 0.14, h * 0.4, w * 0.24, h * 0.22);
 
       const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-      if (isB) { g.addColorStop(0, "#38bdf8"); g.addColorStop(1, "#0284c7"); }
-      else { g.addColorStop(0, "#fbbf24"); g.addColorStop(1, "#ea580c"); }
+      g.addColorStop(0, "#fbbf24");
+      g.addColorStop(1, "#ea580c");
       ctx.fillStyle = g;
-      ctx.strokeStyle = isB ? "#0c4a6e" : "#7c2d12";
+      ctx.strokeStyle = "#7c2d12";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(-w / 2, -h / 2, w, h, 8);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = isB ? "#e0f2fe" : "#fef3c7";
+      ctx.fillStyle = "#fef3c7";
       ctx.beginPath();
       ctx.roundRect(-w * 0.42, -h * 0.38, w * 0.48, h * 0.76, 5);
       ctx.fill();
@@ -1128,15 +1011,12 @@
       return appConfig.quizzes[pick];
     }
 
-    function openQuizModal(playerNum = 1, magIndex = -1) {
+    function openQuizModal() {
       gamePaused = true;
-      activeQuizOwner = playerNum;
-      const isP2 = gameMode === "vs" && playerNum === 2;
-      const ownerLabel = gameMode === "vs" ? (isP2 ? `${player2Name} (Mobil B)` : `${player1Name} (Mobil A)`) : "";
       const quiz = getNextQuiz();
       const magPts = Number(appConfig.settings.magPoints) || 150;
 
-      document.getElementById("quizTopic").textContent = ownerLabel ? `${ownerLabel} • ${quiz.topic}` : quiz.topic;
+      document.getElementById("quizTopic").textContent = quiz.topic;
       document.getElementById("quizRewardBadge").textContent = `Benar: +${magPts} & +1 Gerbong`;
       document.getElementById("quizQuestion").textContent = quiz.q;
 
@@ -1167,24 +1047,17 @@
             fb.className = "rounded-2xl p-3.5 border-2 border-emerald-300 bg-emerald-50 text-emerald-900 text-sm font-bold mb-3";
             fb.textContent = `✅ Benar sekali! +${magPts} Poin & +1 Gerbong Satwa!`;
 
-            const targetSegs = (gameMode === "vs" && activeQuizOwner === 2) ? segments2 : segments;
-            if (gameMode === "vs" && activeQuizOwner === 2) score2 += magPts; else score += magPts;
-            targetSegs.push({ ...targetSegs[targetSegs.length - 1] });
+            score += magPts;
+            segments.push({ ...segments[segments.length - 1] });
 
             const remaining = appConfig.animals.filter(a => !unlockedAnimals.includes(a.id));
             let newAnimal = null;
             if (remaining.length > 0) {
               newAnimal = remaining[Math.floor(Math.random() * remaining.length)];
               unlockedAnimals.push(newAnimal.id);
-              animalOwners[newAnimal.id] = activeQuizOwner;
             }
 
-            if (gameMode === "vs") {
-              if (magIndex >= 0 && magIndex < magnifiers.length) magnifiers.splice(magIndex, 1);
-            } else {
-              spawnMagnifier();
-            }
-
+            spawnMagnifier();
             updateHUD();
             renderSideCollection();
             btnCont.textContent = newAnimal ? "Lihat Foto Satwa! 🐾" : "Lanjutkan";
@@ -1201,7 +1074,7 @@
             btnCont.textContent = "Lanjutkan Permainan";
             btnCont.onclick = () => {
               document.getElementById("quizModal").classList.add("hidden");
-              if (gameMode !== "vs") spawnMagnifier();
+              spawnMagnifier();
               checkWinOrResume();
             };
           }
@@ -1234,8 +1107,7 @@
     }
 
     function checkWinOrResume() {
-      const done = gameMode === "vs" ? magnifiers.length === 0 : unlockedAnimals.length >= appConfig.animals.length;
-      if (done) endGame("Semua Satwa Terungkap!");
+      if (unlockedAnimals.length >= appConfig.animals.length) endGame("Semua Satwa Terungkap!");
       else gamePaused = false;
     }
 
@@ -1285,39 +1157,25 @@
         const a = appConfig.animals.find(x => x.id === id);
         if (!a) return;
         const b = document.createElement("span");
-        const owner = animalOwners[id];
-        b.className = (gameMode === "vs" && owner === 2)
-          ? "inline-flex items-center gap-1 bg-sky-50 border border-sky-300 rounded-full px-2.5 py-1 text-xs font-bold text-sky-900"
-          : "inline-flex items-center gap-1 bg-emerald-50 border border-emerald-300 rounded-full px-2.5 py-1 text-xs font-bold text-emerald-900";
-        b.textContent = (gameMode === "vs" ? `[${owner === 2 ? "B" : "A"}] ` : "") + `${a.emoji} ${a.name}`;
+        b.className = "inline-flex items-center gap-1 bg-emerald-50 border border-emerald-300 rounded-full px-2.5 py-1 text-xs font-bold text-emerald-900";
+        b.textContent = `${a.emoji} ${a.name}`;
         badges.appendChild(b);
       });
 
+      document.getElementById("endTitle").textContent = title;
+      document.getElementById("endSubtitle").textContent = `Kerja bagus, ${playerName}!`;
+      document.getElementById("endScore").textContent = score;
       document.getElementById("endAnimals").textContent = `${unlockedAnimals.length}/${appConfig.animals.length}`;
       document.getElementById("endTimeLeft").textContent = formatTime(timeLeft);
       document.getElementById("endRoomLabel").textContent = selectedClass;
-
-      if (gameMode === "vs") {
-        const p1 = Object.values(animalOwners).filter(v => v === 1).length;
-        const p2 = Object.values(animalOwners).filter(v => v === 2).length;
-        document.getElementById("endTitle").textContent = score > score2 ? `🏆 ${player1Name} Menang!` : score2 > score ? `🏆 ${player2Name} Menang!` : "🤝 Hasil Seri!";
-        document.getElementById("endSubtitle").textContent = `${player1Name}: ${score} (${p1} satwa) • ${player2Name}: ${score2} (${p2} satwa)`;
-        document.getElementById("endScore").textContent = `${score}-${score2}`;
-        document.getElementById("saveStatus").textContent = "Duel VS selesai!";
-      } else {
-        document.getElementById("endTitle").textContent = title;
-        document.getElementById("endSubtitle").textContent = `Kerja bagus, ${playerName}!`;
-        document.getElementById("endScore").textContent = score;
-        document.getElementById("saveStatus").textContent = "Menyimpan skor...";
-        document.getElementById("endScreen").classList.remove("hidden");
-        const status = await saveScoreOnline({ name: playerName, room: selectedClass, score, animals: unlockedAnimals.length, ts: Date.now() });
-        document.getElementById("saveStatus").textContent = status;
-        return;
-      }
+      document.getElementById("saveStatus").textContent = "Menyimpan skor...";
       document.getElementById("endScreen").classList.remove("hidden");
+
+      const status = await saveScoreOnline({ name: playerName, room: selectedClass, score, animals: unlockedAnimals.length, ts: Date.now() });
+      document.getElementById("saveStatus").textContent = status;
     }
 
-    // ==================== RANK BOARD MODAL ====================
+    // ==================== PAPAN PERINGKAT ====================
     async function openRankModal(room = selectedClass) {
       document.querySelectorAll(".rank-tab").forEach(b => {
         const active = b.dataset.rankClass === room;
@@ -1440,14 +1298,9 @@
     }
 
     // ==================== KONTROL & EVENT LISTENER ====================
-    function setDirection(dx, dy, playerNum = 1) {
+    function setDirection(dx, dy) {
       if (!gameRunning || gamePaused || gameOver) return;
       initAudio();
-      if (gameMode === "vs" && playerNum === 2) {
-        if (segments2.length > 1 && dx === -direction2.x && dy === -direction2.y) return;
-        nextDirection2 = { x: dx, y: dy };
-        return;
-      }
       if (segments.length > 1 && dx === -direction.x && dy === -direction.y) return;
       nextDirection = { x: dx, y: dy };
     }
@@ -1455,42 +1308,29 @@
     window.addEventListener("keydown", e => {
       if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key) && gameRunning && !gamePaused) e.preventDefault();
       const k = e.key.toLowerCase();
-      if (gameMode === "vs") {
-        if (k === "w") setDirection(0, -1, 1);
-        else if (k === "s") setDirection(0, 1, 1);
-        else if (k === "a") setDirection(-1, 0, 1);
-        else if (k === "d") setDirection(1, 0, 1);
-        else if (k === "arrowup") setDirection(0, -1, 2);
-        else if (k === "arrowdown") setDirection(0, 1, 2);
-        else if (k === "arrowleft") setDirection(-1, 0, 2);
-        else if (k === "arrowright") setDirection(1, 0, 2);
-      } else {
-        if (k === "arrowup" || k === "w") setDirection(0, -1, 1);
-        else if (k === "arrowdown" || k === "s") setDirection(0, 1, 1);
-        else if (k === "arrowleft" || k === "a") setDirection(-1, 0, 1);
-        else if (k === "arrowright" || k === "d") setDirection(1, 0, 1);
-      }
+      if (k === "arrowup" || k === "w") setDirection(0, -1);
+      else if (k === "arrowdown" || k === "s") setDirection(0, 1);
+      else if (k === "arrowleft" || k === "a") setDirection(-1, 0);
+      else if (k === "arrowright" || k === "d") setDirection(1, 0);
     });
 
-    // Swipe layar HP (Solo)
     let touchStartX = 0, touchStartY = 0;
     canvas.addEventListener("touchstart", e => {
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
     canvas.addEventListener("touchend", e => {
-      if (gameMode === "vs") return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-      if (Math.abs(dx) > Math.abs(dy)) setDirection(dx > 0 ? 1 : -1, 0, 1);
-      else setDirection(0, dy > 0 ? 1 : -1, 1);
+      if (Math.abs(dx) > Math.abs(dy)) setDirection(dx > 0 ? 1 : -1, 0);
+      else setDirection(0, dy > 0 ? 1 : -1);
     }, { passive: true });
 
-    document.getElementById("btnUp").onclick = () => setDirection(0, -1, 1);
-    document.getElementById("btnDown").onclick = () => setDirection(0, 1, 1);
-    document.getElementById("btnLeft").onclick = () => setDirection(-1, 0, 1);
-    document.getElementById("btnRight").onclick = () => setDirection(1, 0, 1);
+    document.getElementById("btnUp").onclick = () => setDirection(0, -1);
+    document.getElementById("btnDown").onclick = () => setDirection(0, 1);
+    document.getElementById("btnLeft").onclick = () => setDirection(-1, 0);
+    document.getElementById("btnRight").onclick = () => setDirection(1, 0);
 
     document.querySelectorAll(".class-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1504,7 +1344,6 @@
 
     document.getElementById("btnStart").onclick = () => {
       const err = document.getElementById("startError");
-      gameMode = "solo";
       const val = document.getElementById("playerName").value.trim();
       if (!val) {
         err.textContent = "Isi dulu Nama Lengkap sebelum mulai bermain ya!";
@@ -1520,15 +1359,10 @@
     };
 
     document.getElementById("btnFullscreen").onclick = () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     };
-    document.addEventListener("fullscreenchange", () => {
-      if (gameRunning) setTimeout(resizeCanvas, 100);
-    });
+    document.addEventListener("fullscreenchange", () => { if (gameRunning) setTimeout(resizeCanvas, 100); });
 
     document.getElementById("btnMute").onclick = () => {
       isMuted = !isMuted;
