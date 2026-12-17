@@ -187,78 +187,6 @@
 
       <!-- Form Mode, Nama & Kelas -->
       <div class="space-y-3.5 text-left mb-5">
-        <div>
-          <label class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">MODE PERMAINAN</label>
-          <div class="grid grid-cols-2 gap-2.5" id="modeSelector">
-            <button type="button" data-mode="solo" class="mode-btn class-btn-active py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">
-              🚙 Main Sendiri
-            </button>
-            <button type="button" data-mode="vs" class="mode-btn class-btn-idle py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">
-              ⚔️ Duel VS (2 Orang)
-            </button>
-          </div>
-          <p id="modeHintText" class="hidden mt-1.5 text-[11px] font-bold text-[#1b5e43] bg-[#e9f5ec] border border-[#cde6d3] rounded-lg px-2.5 py-1.5">
-            Arena 16×16 dengan <b>10 kaca pembesar sekaligus</b>! <b>Mobil A (Kuning)</b> pakai <b>WASD</b> • <b>Mobil B (Biru)</b> pakai <b>Panah ↑↓←→</b>. Yang tercepat &amp; paling banyak menjawab menang!
-          </p>
-        </div>
-
-        <div id="soloNameWrap">
-          <label for="playerName" class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">NAMA PEMAIN</label>
-          <input id="playerName" type="text" maxlength="24" placeholder="Ketik nama lengkap kamu..."
-            class="w-full px-4 py-2.5 rounded-xl border border-[#d6e4d8] bg-white focus:border-[#1b5e43] focus:ring-2 focus:ring-[#1b5e43]/15 focus:outline-none text-[#163a2a] font-bold text-sm transition" />
-        </div>
-
-        <div id="vsNamesWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label for="player1Name" class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-amber-800 mb-1.5 ml-0.5">🚙 MOBIL A (WASD)</label>
-            <input id="player1Name" type="text" maxlength="18" placeholder="Nama Pemain A" value="Tim A"
-              class="w-full px-3 py-2.5 rounded-xl border border-amber-300 bg-amber-50/50 focus:border-amber-500 focus:outline-none text-[#163a2a] font-bold text-sm transition" />
-          </div>
-          <div>
-            <label for="player2Name" class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-sky-800 mb-1.5 ml-0.5">🚙 MOBIL B (PANAH)</label>
-            <input id="player2Name" type="text" maxlength="18" placeholder="Nama Pemain B" value="Tim B"
-              class="w-full px-3 py-2.5 rounded-xl border border-sky-300 bg-sky-50/50 focus:border-sky-500 focus:outline-none text-[#163a2a] font-bold text-sm transition" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">PILIH KELAS</label>
-          <div class="grid grid-cols-3 gap-2.5" id="classSelector">
-            <button type="button" data-class="VI-A" class="class-btn class-btn-active py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-A</button>
-            <button type="button" data-class="VI-B" class="class-btn class-btn-idle py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-B</button>
-            <button type="button" data-class="VI-C" class="class-btn class-btn-idle py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-C</button>
-          </div>
-        </div>
-      </div>
-
-      <p id="startError" class="hidden mb-3 text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button id="btnStart" type="button" class="btn-primary py-3 rounded-2xl font-display font-bold text-base cursor-pointer">
-          Mulai Bermain →
-        </button>
-        <button id="btnOpenRankStart" type="button" class="btn-amber py-3 rounded-2xl font-display font-bold text-base cursor-pointer">
-          🏆 Papan Peringkat
-        </button>
-      </div>
-    </div>
-  </main>
-
-  <!-- ==================== GAME SCREEN ==================== -->
-  <section id="gameScreen" class="hidden w-full max-w-[1080px] flex flex-col gap-3 my-1">
-    <!-- HUD Bar Atas -->
-    <div class="glass-card w-full rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <!-- HUD Mode Solo -->
-      <div id="hudSoloInfo" class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-[#1b5e43] text-white flex items-center justify-center text-lg shadow-sm shrink-0">🚙</div>
-        <div class="min-w-0">
-          <div id="hudName" class="font-display font-bold text-sm sm:text-base text-emerald-950 truncate">Pemain</div>
-          <div class="text-[11px] font-bold text-emerald-700">Kelas: <span id="hudRoom" class="bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded-md font-extrabold">VI-A</span></div>
-        </div>
-      </div>
-
-      <!-- Form Nama & Kelas -->
-      <div class="space-y-3.5 text-left mb-5">
         <div id="soloNameWrap">
           <label for="playerName" class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">NAMA PEMAIN</label>
           <input id="playerName" type="text" maxlength="24" placeholder="Ketik nama lengkap kamu..."
@@ -838,27 +766,6 @@
       moveAccumulator = 0;
       secondAccumulator = 0;
 
-      document.getElementById("hudSoloInfo").classList.toggle("hidden", isVs);
-      document.getElementById("hudSoloScoreBox").classList.toggle("hidden", isVs);
-      document.getElementById("hudVsInfo").classList.toggle("hidden", !isVs);
-      document.getElementById("dpadSolo").classList.toggle("hidden", isVs);
-      document.getElementById("dpadVs").classList.toggle("hidden", !isVs);
-      document.getElementById("arenaFrameBox").classList.toggle("max-w-[660px]", isVs);
-      document.getElementById("arenaFrameBox").classList.toggle("max-w-[560px]", !isVs);
-
-      if (isVs) {
-        segments = [{ x: 2, y: 2 }];
-        segments2 = [{ x: activeGridSize - 3, y: activeGridSize - 3 }];
-      } else {
-        segments = [{ x: 3, y: 6 }];
-        segments2 = [];
-      }
-
-      generateGrassDecor();
-
-      stars = [];
-      const totalStars = isVs ? 5 : STAR_COUNT;
-      for (let i = 0; i < totalStars; i++) spawnStar();
       document.getElementById("hudSoloInfo").classList.remove("hidden");
       document.getElementById("hudSoloScoreBox").classList.remove("hidden");
       document.getElementById("dpadSolo").classList.remove("hidden");
