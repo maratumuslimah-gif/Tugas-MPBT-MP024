@@ -329,6 +329,13 @@
     const LS_DURATION = "jsn_duration_v2";
     const LS_SCORES = "jsn_scores_v2";
 
+    function safeGetLS(key) {
+      try { return window.localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetLS(key, val) {
+      try { window.localStorage.setItem(key, val); } catch {}
+    }
+
     const DEFAULT_ANIMALS = [
       {
         id: 1, name: "Orangutan", region: "Kalimantan", emoji: "🦧",
@@ -414,16 +421,25 @@
       { q: "Hewan liar dari Sulawesi yang memiliki taring melengkung ke atas seperti tanduk adalah...", options: ["Anoa", "Babirusa", "Rusa Timor", "Tapir"], answer: 1 },
       { q: "Saat terbang, Bangau Tongtong memiliki ciri khas yaitu...", options: ["Melipat lehernya ke belakang", "Terbang sambil menyelam", "Mengepakkan satu sayap", "Tidur di atas awan"], answer: 0 }
     ];
+
+    function loadAnimals() {
+      try {
+        const saved = JSON.parse(safeGetLS(LS_ANIMALS));
+        if (Array.isArray(saved) && saved.length === DEFAULT_ANIMALS.length) return saved;
+      } catch {}
+      return JSON.parse(JSON.stringify(DEFAULT_ANIMALS));
+    }
+
     function loadQuestions() {
       try {
-        const saved = JSON.parse(localStorage.getItem(LS_QUESTIONS));
+        const saved = JSON.parse(safeGetLS(LS_QUESTIONS));
         if (Array.isArray(saved) && saved.length > 0) return saved;
       } catch {}
       return JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
     }
 
     function loadDuration() {
-      const v = parseInt(localStorage.getItem(LS_DURATION), 10);
+      const v = parseInt(safeGetLS(LS_DURATION), 10);
       return Number.isFinite(v) && v >= 30 ? v : 180;
     }
 
@@ -940,6 +956,16 @@
           ctx.roundRect(-tileSize * 0.32, -tileSize * 0.3, tileSize * 0.64, tileSize * 0.6, tileSize * 0.16);
           ctx.fill();
           ctx.stroke();
+
+          // Tampilkan emoji satwa yang sudah terbuka di dalam gerbong
+          const animalId = unlockedIds[i - 1];
+          const animal = animalsData.find(a => a.id === animalId);
+          if (animal) {
+            ctx.font = `${Math.floor(tileSize * 0.44)}px sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(animal.emoji || "🐾", 0, 1);
+          }
         }
         ctx.restore();
       }
@@ -1062,9 +1088,9 @@
     async function saveScore(entry) {
       const status = document.getElementById("saveStatus");
       try {
-        const local = JSON.parse(localStorage.getItem(LS_SCORES) || "[]");
+        const local = JSON.parse(safeGetLS(LS_SCORES) || "[]");
         local.push(entry);
-        localStorage.setItem(LS_SCORES, JSON.stringify(local));
+        safeSetLS(LS_SCORES, JSON.stringify(local));
       } catch {}
       try {
         await fetch(FIREBASE_DB_URL, {
@@ -1088,7 +1114,7 @@
         if (data && typeof data === "object") entries = Object.values(data);
       } catch {}
       if (!entries.length) {
-        try { entries = JSON.parse(localStorage.getItem(LS_SCORES) || "[]"); } catch {}
+        try { entries = JSON.parse(safeGetLS(LS_SCORES) || "[]"); } catch {}
       }
       if (filter !== "ALL") entries = entries.filter(e => e.kelas === filter);
       entries.sort((a, b) => (b.score || 0) - (a.score || 0));
@@ -1269,6 +1295,89 @@
       };
     });
 
+    function renderTeacherAnimals() {
+      const box = document.getElementById("ttabAnimals");
+      box.innerHTML = animalsData.map((a, idx) => `
+        <div class="border border-emerald-100 rounded-2xl p-3 bg-emerald-50/40 space-y-2">
+          <div class="flex items-start gap-2.5">
+            <div class="t-preview-box w-14 h-14 shrink-0 rounded-xl bg-white border border-emerald-100 flex items-center justify-center overflow-hidden">
+              <img src="${a.img}" data-emoji="${a.emoji || "🐾"}" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="hidden text-2xl">${a.emoji || "🐾"}</span>
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <p class="text-xs font-black text-emerald-950 truncate">${idx + 1}. ${a.name} (${a.region})</p>
+              <div class="flex items-center gap-1.5">
+                <input data-idx="${idx}" value="${a.img}" placeholder="Tempel URL foto atau upload..." class="t-img flex-1 min-w-0 px-2 py-1 text-[11px] border rounded-lg bg-white" />
+                <label class="shrink-0 cursor-pointer bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-black px-2 py-1.5 rounded-lg border border-amber-300">
+                  📁 Upload
+                  <input type="file" accept="image/*" data-idx="${idx}" class="t-file hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <textarea data-idx="${idx}" rows="2" class="t-fact w-full px-2 py-1 text-[11px] border rounded-lg bg-white font-semibold" placeholder="Fakta Tahukah Kamu...">${a.fact}</textarea>
+        </div>
+      `).join("") + `
+        <div class="sticky bottom-0 bg-white pt-2 pb-1">
+          <button id="saveAnimalsBtn" class="w-full bg-[#1b5e43] hover:bg-[#164d37] text-white font-black py-2.5 rounded-xl text-xs shadow">Simpan Perubahan Satwa</button>
+        </div>
+      `;
+
+      const updatePreview = (el, src) => {
+        const boxEl = el.closest(".border")?.querySelector(".t-preview-box");
+        const imgEl = boxEl?.querySelector("img");
+        const emEl = boxEl?.querySelector("span");
+        if (imgEl && emEl) {
+          imgEl.style.display = "block";
+          emEl.style.display = "none";
+          imgEl.src = src;
+        }
+      };
+
+      box.querySelectorAll(".t-img").forEach(input => {
+        input.addEventListener("input", () => updatePreview(input, input.value.trim()));
+      });
+
+      box.querySelectorAll(".t-file").forEach(fileInput => {
+        fileInput.addEventListener("change", () => {
+          const file = fileInput.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const tempImg = new Image();
+            tempImg.onload = () => {
+              const maxW = 480;
+              const scale = tempImg.width > maxW ? maxW / tempImg.width : 1;
+              const c = document.createElement("canvas");
+              c.width = Math.round(tempImg.width * scale);
+              c.height = Math.round(tempImg.height * scale);
+              c.getContext("2d").drawImage(tempImg, 0, 0, c.width, c.height);
+              const dataUrl = c.toDataURL("image/jpeg", 0.78);
+              const urlInput = box.querySelector(`.t-img[data-idx="${fileInput.dataset.idx}"]`);
+              if (urlInput) {
+                urlInput.value = dataUrl;
+                updatePreview(urlInput, dataUrl);
+              }
+            };
+            tempImg.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      document.getElementById("saveAnimalsBtn").onclick = () => {
+        box.querySelectorAll(".t-img").forEach(el => {
+          animalsData[Number(el.dataset.idx)].img = el.value.trim();
+        });
+        box.querySelectorAll(".t-fact").forEach(el => {
+          animalsData[Number(el.dataset.idx)].fact = el.value.trim();
+        });
+        safeSetLS(LS_ANIMALS, JSON.stringify(animalsData));
+        renderSideCollection();
+        document.getElementById("teacherModal").classList.add("hidden");
+      };
+    }
+
     function renderTeacherQuestions() {
       const box = document.getElementById("ttabQuestions");
       box.innerHTML = questionsData.map((q, idx) => `
@@ -1308,7 +1417,7 @@
         document.querySelectorAll(".t-q-answer").forEach(el => {
           questionsData[Number(el.dataset.qidx)].answer = Number(el.value);
         });
-        localStorage.setItem(LS_QUESTIONS, JSON.stringify(questionsData));
+        safeSetLS(LS_QUESTIONS, JSON.stringify(questionsData));
         document.getElementById("teacherModal").classList.add("hidden");
       };
     }
@@ -1317,8 +1426,16 @@
       const v = parseInt(document.getElementById("settingDuration").value, 10);
       if (Number.isFinite(v) && v >= 30) {
         gameDuration = v;
-        localStorage.setItem(LS_DURATION, String(v));
+        safeSetLS(LS_DURATION, String(v));
         const msg = document.getElementById("teacherSaveMsg");
+        msg.classList.remove("hidden");
+        setTimeout(() => msg.classList.add("hidden"), 1500);
+      }
+    };
+
+    document.getElementById("resetLocalRankBtn").onclick = () => {
+      try { localStorage.removeItem(LS_SCORES); } catch {}
+      const msg = document.getElementById("teacherSaveMsg");
         msg.classList.remove("hidden");
         setTimeout(() => msg.classList.add("hidden"), 1500);
       }
