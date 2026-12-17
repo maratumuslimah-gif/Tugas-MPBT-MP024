@@ -295,13 +295,13 @@
       </div>
 
       <!-- Panel Editor -->
-      <div id="teacherEditorView" class="hidden flex-col flex-1 overflow-hidden">
-        <div class="flex gap-1.5 mb-3 flex-wrap">
+      <div id="teacherEditorView" class="hidden flex-col flex-1 min-h-0 overflow-hidden">
+        <div class="flex gap-1.5 mb-3 flex-wrap shrink-0">
           <button data-ttab="animals" class="ttab-btn px-3 py-1.5 rounded-xl text-xs font-black bg-[#1b5e43] text-white">10 Satwa</button>
           <button data-ttab="settings" class="ttab-btn px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-50 text-emerald-900">Pengaturan</button>
         </div>
 
-        <div id="ttabAnimals" class="space-y-3 overflow-y-auto custom-scroll pr-1 flex-1"></div>
+        <div id="ttabAnimals" class="space-y-3 overflow-y-auto custom-scroll pr-1 flex-1 min-h-0"></div>
 
         <div id="ttabSettings" class="hidden space-y-3">
           <div>
@@ -1267,24 +1267,93 @@
       const box = document.getElementById("ttabAnimals");
       box.innerHTML = animalsData.map((a, idx) => `
         <div class="border border-emerald-100 rounded-2xl p-3 bg-emerald-50/40 space-y-2">
-          <div class="flex items-center gap-2">
-            <img src="${a.img}" alt="${a.name}" class="w-12 h-12 rounded-xl object-contain bg-white border" />
-            <div class="flex-1">
-              <p class="text-xs font-black text-emerald-950">${idx + 1}. ${a.name} (${a.region})</p>
-              <input data-idx="${idx}" data-field="img" value="${a.img}" class="t-animal-input w-full mt-1 px-2 py-1 text-[11px] border rounded-lg bg-white" placeholder="URL Foto Satwa" />
+          <div class="flex items-center gap-2.5">
+            <div class="w-12 h-12 rounded-xl bg-white border border-emerald-100 flex items-center justify-center overflow-hidden shrink-0">
+              <img data-preview-idx="${idx}" src="${a.img}" alt="" class="w-full h-full object-contain" />
+              <span data-fallback-idx="${idx}" class="hidden text-2xl">${a.emoji || "🐾"}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-black text-emerald-950 truncate">${idx + 1}. ${a.name} (${a.region})</p>
+              <div class="flex items-center gap-1.5 mt-1">
+                <input data-idx="${idx}" data-field="img" value="${a.img}" class="t-animal-input t-img-url flex-1 min-w-0 px-2 py-1 text-[11px] border rounded-lg bg-white" placeholder="Tempel URL Foto Satwa..." />
+                <label class="shrink-0 cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black px-2 py-1.5 rounded-lg transition">
+                  📁 Upload
+                  <input type="file" accept="image/*" data-upload-idx="${idx}" class="t-img-upload hidden" />
+                </label>
+              </div>
             </div>
           </div>
           <textarea data-idx="${idx}" data-field="fact" rows="2" class="t-animal-input w-full px-2 py-1 text-[11px] border rounded-lg bg-white">${a.fact}</textarea>
         </div>
-      `).join("") + `<button id="saveAnimalsBtn" class="w-full bg-[#1b5e43] text-white font-black py-2 rounded-xl text-xs">Simpan Perubahan Satwa</button>`;
+      `).join("") + `
+        <div class="sticky bottom-0 bg-white pt-2 pb-1">
+          <button id="saveAnimalsBtn" class="w-full bg-[#1b5e43] hover:bg-[#164d37] text-white font-black py-2.5 rounded-xl text-xs shadow">Simpan Perubahan Satwa</button>
+        </div>
+      `;
+
+      // Pasang fallback emoji, live preview, & upload foto lokal untuk setiap satwa
+      animalsData.forEach((a, idx) => {
+        const img = box.querySelector(`img[data-preview-idx="${idx}"]`);
+        const fb = box.querySelector(`span[data-fallback-idx="${idx}"]`);
+        const input = box.querySelector(`input[data-idx="${idx}"][data-field="img"]`);
+        const fileInput = box.querySelector(`input[data-upload-idx="${idx}"]`);
+        if (img && fb) {
+          img.onerror = () => { img.classList.add("hidden"); fb.classList.remove("hidden"); };
+          img.onload = () => { img.classList.remove("hidden"); fb.classList.add("hidden"); };
+        }
+        if (input && img && fb) {
+          input.addEventListener("input", () => {
+            const url = input.value.trim();
+            if (!url) { img.classList.add("hidden"); fb.classList.remove("hidden"); return; }
+            fb.classList.add("hidden");
+            img.classList.remove("hidden");
+            img.src = url;
+          });
+        }
+        if (fileInput && input && img && fb) {
+          fileInput.addEventListener("change", (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const tempImg = new Image();
+              tempImg.onload = () => {
+                // Kompres ringan agar muat di localStorage
+                const maxSide = 480;
+                let w = tempImg.width;
+                let h = tempImg.height;
+                if (w > maxSide || h > maxSide) {
+                  if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                  else { w = Math.round((w * maxSide) / h); h = maxSide; }
+                }
+                const c = document.createElement("canvas");
+                c.width = w;
+                c.height = h;
+                c.getContext("2d").drawImage(tempImg, 0, 0, w, h);
+                const dataUrl = c.toDataURL("image/jpeg", 0.78);
+                input.value = dataUrl;
+                fb.classList.add("hidden");
+                img.classList.remove("hidden");
+                img.src = dataUrl;
+              };
+              tempImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+      });
 
       document.getElementById("saveAnimalsBtn").onclick = () => {
         document.querySelectorAll(".t-animal-input").forEach(el => {
           animalsData[Number(el.dataset.idx)][el.dataset.field] = el.value.trim();
         });
-        localStorage.setItem(LS_ANIMALS, JSON.stringify(animalsData));
-        renderSideCollection();
-        document.getElementById("teacherModal").classList.add("hidden");
+        try {
+          localStorage.setItem(LS_ANIMALS, JSON.stringify(animalsData));
+          renderSideCollection();
+          document.getElementById("teacherModal").classList.add("hidden");
+        } catch {
+          setToast("Ukuran total foto terlalu besar untuk disimpan. Gunakan foto lebih kecil atau URL.");
+        }
       };
     }
 
